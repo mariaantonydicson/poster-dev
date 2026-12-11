@@ -4,18 +4,14 @@ const revealElements = document.querySelectorAll(
 );
 
 function revealOnScroll() {
-
   revealElements.forEach((el) => {
-
     const windowHeight = window.innerHeight;
     const elementTop = el.getBoundingClientRect().top;
 
     if (elementTop < windowHeight - 100) {
       el.classList.add('show');
     }
-
   });
-
 }
 
 window.addEventListener('scroll', revealOnScroll);
@@ -23,18 +19,25 @@ window.addEventListener('scroll', revealOnScroll);
 revealOnScroll();
 //toggle menu for mobile
 
+// MOBILE NAVIGATION
+
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
-const navLinks = document.querySelectorAll("#nav-menu a");
 
-// Open / Close menu
-menuToggle.addEventListener("click", () => {
-  navMenu.classList.toggle("show");
-});
+if (menuToggle && navMenu) {
 
-// Hide menu after clicking a link
-navLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("show");
-  });
-});
+    const navLinks = navMenu.querySelectorAll("a");
+
+    // Open / Close menu
+    menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("show");
+    });
+
+    // Close menu after clicking a link
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            navMenu.classList.remove("show");
+        });
+    });
+
+}
